@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM XSS Lab - Level 3</title>
+</head>
+<body>
+
+    <h2>DOM XSS Lab - Level 3 (Naive Filter)</h2>
+
+    <p>Filtered Output:</p>
+    <div id="output"></div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        let q = params.get("q");
+
+        // ❌ Naive blacklist filter
+        q = q.replace(/<script>/gi, "")
+             .replace(/<\/script>/gi, "");
+
+        // ❌ Developer thinks this is safe now
+        document.getElementById("output").innerHTML = q;
+    </script>
+
+</body>
+</html>

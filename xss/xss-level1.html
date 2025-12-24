@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM XSS Lab - Level 1</title>
+</head>
+<body>
+
+    <h2>DOM XSS Lab - Level 1 (Very Vulnerable)</h2>
+
+    <p>Search Result:</p>
+    <div id="output"></div>
+
+    <script>
+        // SOURCE: fully attacker-controlled
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get("q");
+
+        // SINK: extremely dangerous
+        document.getElementById("output").innerHTML = q;
+    </script>
+
+</body>
+</html>
