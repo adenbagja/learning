@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM XSS Lab - Level 6</title>
+
+    <!-- 🔐 CSP with Trusted Types -->
+    <meta http-equiv="Content-Security-Policy"
+          content="
+            default-src 'self';
+            script-src 'self';
+            require-trusted-types-for 'script';
+          ">
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+</head>
+<body>
+
+    <h2>DOM XSS Lab - Level 6 (Trusted Types)</h2>
+
+    <div id="output"></div>
+
+    <script>
+        // ❌ This will now THROW an error
+        const params = new URLSearchParams(location.search);
+        const q = params.get("q");
+
+        // output.innerHTML = q; // 💥 BLOCKED BY BROWSER
+
+        // ✅ Create Trusted Types policy
+        const policy = trustedTypes.createPolicy("default", {
+            createHTML: (input) => DOMPurify.sanitize(input)
+        });
+
+        // ✅ Only trusted HTML allowed
+        output.innerHTML = policy.createHTML(q);
+    </script>
+
+</body>
+</html>

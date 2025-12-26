@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM XSS Lab - Level 4</title>
+
+    <!-- DOMPurify CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+</head>
+<body>
+
+    <h2>DOM XSS Lab - Level 4 (Sanitized HTML)</h2>
+
+    <p>Sanitized Output:</p>
+    <div id="output"></div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get("q");
+
+        // ✅ Proper sanitization
+        const clean = DOMPurify.sanitize(q);
+
+        // ✅ HTML allowed, JS blocked
+        document.getElementById("output").innerHTML = clean;
+    </script>
+
+</body>
+</html>

